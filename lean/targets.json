@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045531-6120-DyadicDenominatorsOfLimitingKasteleynSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every pair of integers $c_1,c_2$ with $1\\le c_2<c_1$,\n\n$$\nH_\\infty(c_1,c_2)\\in 2^{-2c_1-2c_2+2}\\mathbb{Z}.\n$$",
+          "title": "Dyadic denominator bound for the limiting Kasteleyn sums",
+          "value": "The conjecture gives an explicit power-of-two denominator bound for the limiting auxiliary sums that enter the inverse Kasteleyn matrix. The paper shows that the bound would imply dyadic rationality for half-plane nested-arch probabilities."
+        },
+        "zh": {
+          "statement": "证明对任意满足 $1\\le c_2<c_1$ 的整数 $c_1,c_2$，均有\n\n$$\nH_\\infty(c_1,c_2)\\in 2^{-2c_1-2c_2+2}\\mathbb{Z}.\n$$",
+          "title": "极限 Kasteleyn 和的二幂分母界",
+          "value": "该猜想为 Kasteleyn 逆矩阵中的极限辅助和给出了明确的二幂分母界。原文推导出这个分母界将蕴含半平面嵌套拱事件概率的二进有理性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melda Akyazi-Zavadski",
+          "Nathanaël Berestycki",
+          "Sunil Chhita"
+        ],
+        "locator": "Conjecture Six dot One and Equation Six dot Two on printed page thirty-nine",
+        "path": "README.md",
+        "prior_credit": "Akyazi-Zavadski, Berestycki, and Chhita posed the bound and gave the closed formula for the limiting auxiliary sum. They prove the case with second index one and report a calculation for second index two. Dan Romik posed the earlier half-plane dyadic rationality conjecture that motivates this bound.",
+        "revision": "0528bc95529c8ee16cb81c8000a00e39f1a6eb76",
+        "sha256": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f"
+      },
+      "state": "preparing",
+      "target_digest": "2fbfd04cb62e9a6b7d641bcfc2563f4f5864b2e41d3582449ea97a649a4b80d0"
+    }
+  }
 }
