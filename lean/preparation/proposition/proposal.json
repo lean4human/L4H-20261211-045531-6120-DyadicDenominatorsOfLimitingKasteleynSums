@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every pair of integers $c_1,c_2$ with $1\\le c_2<c_1$,",
+      "id": "ordered-positive-indices",
+      "lean_fragment": "  ∀ c1 c2 : ℕ, 1 ≤ c2 → c2 < c1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH_\\infty(c_1,c_2)\\in 2^{-2c_1-2c_2+2}\\mathbb{Z}.\n$$",
+      "id": "dyadic-lattice-membership",
+      "lean_fragment": "  ∀ c1 c2 : ℕ, 1 ≤ c2 → c2 < c1 →\n    ∃ m : ℤ, hInfinity c1 c2 = (m : ℚ) / (2 : ℚ) ^ (2 * c1 + 2 * c2 - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors define $H_\\infty(c_1,c_2)$ as the limit of the auxiliary sum $H_N(c_1,c_2)$ as $N$ tends to infinity. This sum occurs in the inverse Kasteleyn matrix formulas. The limiting value has the following closed form in the paper, with the summand denoted by $T$.\n\n$$\n\\begin{aligned}\nH_\\infty(c_1,c_2)\n&=\\frac{(-1)^{c_1-1}(3c_1-1)(3c_2-1)(c_1-c_2)}\n        {2^{2c_1-1}(c_1+c_2)!}\\\\\n&\\quad{}\\times\\left[(c_1+1)\\prod_{k=c_1-2c_2+2}^{2c_1-c_2-2} k\n                  +\\sum_{j=1}^{c_2-1} T(c_1,c_2,j)\\right].\n\\end{aligned}\n$$",
+      "id": "evaluated-limit-and-outer-factor",
+      "lean_fragment": "  let hInfinity : ℕ → ℕ → ℚ := fun c1 c2 =>\n    let x : ℚ := c1\n    let y : ℚ := c2\n    let lower : ℤ := (c1 : ℤ) - 2 * (c2 : ℤ) + 2\n    let intervalProduct : ℤ → ℚ := fun upper =>\n      Finset.prod (Finset.Icc lower upper) (fun k => (k : ℚ))\n    let catalan : ℚ := (Nat.choose (2 * (c1 - 1)) (c1 - 1) : ℚ) / x\n    let prefactor : ℚ :=\n      (-1 : ℚ) ^ (c1 - 1) * (3 * x - 1) * (3 * y - 1) * (x - y) /\n        ((2 : ℚ) ^ (2 * c1 - 1) * (Nat.factorial (c1 + c2) : ℚ))\n    let initial : ℚ :=\n      (x + 1) * intervalProduct (2 * (c1 : ℤ) - (c2 : ℤ) - 2)\n    let corrections : ℚ :=\n      Finset.sum (Finset.Ico (1 : ℕ) c2) fun j =>\n        let t : ℚ := j\n        let xOne : ℚ :=\n          -12 * x ^ 3 - 6 * x ^ 2 * (4 * t - 3) -\n            2 * x * (12 * t ^ 2 - 10 * t - 1) -\n            2 * (3 * t + 2) * (2 * t - 1) * (t - 1)\n        let numerator : ℚ :=\n          (-1 : ℚ) ^ (j + 1) * catalan * xOne * t *\n            (Nat.factorial (2 * c1 - c2 - 2) : ℚ) *\n            (Nat.factorial (c1 + j - 2) : ℚ) * (Nat.factorial (2 * j) : ℚ)\n        let denominator : ℚ :=\n          (2 : ℚ) ^ (2 * j + 2) * (Nat.factorial (j + 1) : ℚ) *\n            (Nat.factorial (2 * c1 - j - 2) : ℚ) *\n            (Nat.factorial j : ℚ) * (2 * t - 1)\n        numerator / denominator * intervalProduct ((c1 : ℤ) - 2 * (j : ℤ) - 1)\n    prefactor * (initial + corrections)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nT(c_1,c_2,j)\n&=\\frac{(-1)^{j+1} C_{c_1-1}\\,X_1(c_1,j)\\,j\\,\n        (2c_1-c_2-2)!\\,(c_1+j-2)!\\,(2j)!}\n       {2^{2j+2}(j+1)!\\,(2c_1-j-2)!\\,j!\\,(2j-1)}\\\\\n&\\quad{}\\times\\prod_{k=c_1-2c_2+2}^{c_1-2j-1} k.\n\\end{aligned}\n$$",
+      "id": "correction-summand",
+      "lean_fragment": "    let corrections : ℚ :=\n      Finset.sum (Finset.Ico (1 : ℕ) c2) fun j =>\n        let t : ℚ := j\n        let xOne : ℚ :=\n          -12 * x ^ 3 - 6 * x ^ 2 * (4 * t - 3) -\n            2 * x * (12 * t ^ 2 - 10 * t - 1) -\n            2 * (3 * t + 2) * (2 * t - 1) * (t - 1)\n        let numerator : ℚ :=\n          (-1 : ℚ) ^ (j + 1) * catalan * xOne * t *\n            (Nat.factorial (2 * c1 - c2 - 2) : ℚ) *\n            (Nat.factorial (c1 + j - 2) : ℚ) * (Nat.factorial (2 * j) : ℚ)\n        let denominator : ℚ :=\n          (2 : ℚ) ^ (2 * j + 2) * (Nat.factorial (j + 1) : ℚ) *\n            (Nat.factorial (2 * c1 - j - 2) : ℚ) *\n            (Nat.factorial j : ℚ) * (2 * t - 1)\n        numerator / denominator * intervalProduct ((c1 : ℤ) - 2 * (j : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nX_1(c_1,j)={}&-12c_1^3-6c_1^2(4j-3)\n    -2c_1(12j^2-10j-1)\\\\\n&-2(3j+2)(2j-1)(j-1).\n\\end{aligned}\n$$",
+      "id": "polynomial",
+      "lean_fragment": "        let t : ℚ := j\n        let xOne : ℚ :=\n          -12 * x ^ 3 - 6 * x ^ 2 * (4 * t - 3) -\n            2 * x * (12 * t ^ 2 - 10 * t - 1) -\n            2 * (3 * t + 2) * (2 * t - 1) * (t - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ is the Catalan number. Products range over all integers between their displayed endpoints, inclusive. An empty product is $1$ and an empty sum is $0$.",
+      "id": "catalan-factor",
+      "lean_fragment": "    let catalan : ℚ := (Nat.choose (2 * (c1 - 1)) (c1 - 1) : ℚ) / x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ is the Catalan number. Products range over all integers between their displayed endpoints, inclusive. An empty product is $1$ and an empty sum is $0$.",
+      "id": "inclusive-ranges-and-empty-operations",
+      "lean_fragment": "    let lower : ℤ := (c1 : ℤ) - 2 * (c2 : ℤ) + 2\n    let intervalProduct : ℤ → ℚ := fun upper =>\n      Finset.prod (Finset.Icc lower upper) (fun k => (k : ℚ))\n    let catalan : ℚ := (Nat.choose (2 * (c1 - 1)) (c1 - 1) : ℚ) / x\n    let prefactor : ℚ :=\n      (-1 : ℚ) ^ (c1 - 1) * (3 * x - 1) * (3 * y - 1) * (x - y) /\n        ((2 : ℚ) ^ (2 * c1 - 1) * (Nat.factorial (c1 + c2) : ℚ))\n    let initial : ℚ :=\n      (x + 1) * intervalProduct (2 * (c1 : ℤ) - (c2 : ℤ) - 2)\n    let corrections : ℚ :=\n      Finset.sum (Finset.Ico (1 : ℕ) c2) fun j =>",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0528bc95529c8ee16cb81c8000a00e39f1a6eb76",
+  "reading": {
+    "en": {
+      "contribution": "This target asks for the dyadic denominator bound for every pair of positive integer indices whose first index is larger. It uses the paper's evaluated limit as a rational expression and states the bound by requiring an integer numerator at the prescribed power of two.",
+      "credit": "Melda Akyazi-Zavadski, Nathanaël Berestycki, and Sunil Chhita proposed the entrywise bound in Conjecture Six dot One and derived the closed form. They proved the case with second index one and reported a calculation for second index two. Dan Romik proposed the earlier half-plane rationality conjecture that motivates this question.",
+      "motivation": "The limiting auxiliary sums supply entries of the inverse Kasteleyn matrix for half-plane nested-arch events. An explicit power-of-two denominator bound for each sum would imply dyadic rationality for the probabilities of those events.",
+      "statement": "Prove that for every pair of integers $c_1,c_2$ with $1\\le c_2<c_1$,\n\n$$\nH_\\infty(c_1,c_2)\\in 2^{-2c_1-2c_2+2}\\mathbb{Z}.\n$$",
+      "title": "Dyadic denominator bound for the limiting Kasteleyn sums"
+    },
+    "zh": {
+      "contribution": "本题要求对第一指标严格大于第二指标的任意一对正整数指标建立分母界。形式化直接采用原文给出的极限有理闭式，并用规定的二幂作分母、整数作分子来表达该界。",
+      "credit": "Melda Akyazi-Zavadski、Nathanaël Berestycki 与 Sunil Chhita 在猜想六点一提出这项逐项分母界，并推导出极限闭式。他们证明了第二指标为一的情形，并报告了第二指标为二的计算。Dan Romik 更早提出了作为本题动机的半平面有理性猜想。",
+      "motivation": "极限辅助和用于计算半平面嵌套拱事件所涉及的 Kasteleyn 逆矩阵条目。若能为每项极限和建立明确的二幂分母界，就能推出这些事件的概率是二进有理数。",
+      "statement": "证明对任意满足 $1\\le c_2<c_1$ 的整数 $c_1,c_2$，均有\n\n$$\nH_\\infty(c_1,c_2)\\in 2^{-2c_1-2c_2+2}\\mathbb{Z}.\n$$",
+      "title": "极限 Kasteleyn 和的二幂分母界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045531-6120-DyadicDenominatorsOfLimitingKasteleynSums",
+  "review_scope": {
+    "boundary_cases": "Second index one gives an empty sum. Products include both endpoints and are one when the upper endpoint is smaller than the lower endpoint. The strict comparison excludes the diagonal and the reversed order, which the surrounding paper discusses separately.",
+    "correspondence": {
+      "conclusion": "For each admissible pair the limiting value equals an integer divided by two raised to twice the first index plus twice the second index minus two. This is the lattice membership in equation (6.2).",
+      "correspondence": "The target uses the evaluated limit from equation (5.28), with the common factor multiplying both the initial product and the sum. The correction uses the exact polynomial, factorials, signed inner product and Catalan factor from the source.",
+      "definitions": "Equation (4.7) defines the finite sum used by Lemma 4.3. Equation (5.28) identifies its fixed-index limit with the rational expression encoded in Lean. Equation (5.3) defines the polynomial and printed page 5 supplies the Catalan and empty-range conventions.",
+      "hypotheses": "Both indices are positive and the second is strictly less than the first. The Lean natural-number binders and the two displayed inequalities give exactly the same range as the integer binders in the paper.",
+      "reviewer": "site-review-5Xg0bF6T11UFovVSi4FiaVm1nnrp148MgSB7ltLobiY",
+      "scope": "The formal obligation is the full positive-direction entrywise bound in Conjecture 6.1. The probability consequence is context. Reverse order and equality of indices are treated separately by the authors after equation (6.2).",
+      "source_statement": "The three authors pose Conjecture 6.1 on printed page 39 of arXiv:2611.26570v1. Equation (6.2) asserts membership in a specified power-of-two multiple of the integers for every ordered pair of positive indices."
+    },
+    "dependencies": "The paper proves the identification of the limit with the finite rational formula. The resulting Lean arithmetic proposition uses Mathlib definitions and the stated index bounds to keep factorial arguments nonnegative and division factors nonzero.",
+    "domains": "Positive integer pairs are represented by guarded naturals. Summation indices are natural numbers, product indices are signed integers, expressions are rational, and the lattice numerator is a signed integer.",
+    "nonvacuity": "First index two and second index one is admissible. The paper gives its limiting value as negative five eighths. This case checks that the correct domain can be inhabited and permits a negative numerator.",
+    "preparer": "site-publication-0528bc95529c8ee16cb81c8000a00e39f1a6eb76",
+    "reviewer": "site-review-5Xg0bF6T11UFovVSi4FiaVm1nnrp148MgSB7ltLobiY",
+    "source_sha256": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f",
+    "target_digest": "2fbfd04cb62e9a6b7d641bcfc2563f4f5864b2e41d3582449ea97a649a4b80d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melda Akyazi-Zavadski",
+      "Nathanaël Berestycki",
+      "Sunil Chhita"
+    ],
+    "locator": "Conjecture Six dot One and Equation Six dot Two on printed page thirty-nine",
+    "path": "README.md",
+    "prior_credit": "Akyazi-Zavadski, Berestycki, and Chhita posed the bound and gave the closed formula for the limiting auxiliary sum. They prove the case with second index one and report a calculation for second index two. Dan Romik posed the earlier half-plane dyadic rationality conjecture that motivates this bound.",
+    "revision": "0528bc95529c8ee16cb81c8000a00e39f1a6eb76",
+    "sha256": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f"
+  },
+  "source_digest": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f",
+  "sources": {
+    "README.md": {
+      "sha256": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hInfinity : ℕ → ℕ → ℚ := fun c1 c2 =>\n    let x : ℚ := c1\n    let y : ℚ := c2\n    let lower : ℤ := (c1 : ℤ) - 2 * (c2 : ℤ) + 2\n    let intervalProduct : ℤ → ℚ := fun upper =>\n      Finset.prod (Finset.Icc lower upper) (fun k => (k : ℚ))\n    let catalan : ℚ := (Nat.choose (2 * (c1 - 1)) (c1 - 1) : ℚ) / x\n    let prefactor : ℚ :=\n      (-1 : ℚ) ^ (c1 - 1) * (3 * x - 1) * (3 * y - 1) * (x - y) /\n        ((2 : ℚ) ^ (2 * c1 - 1) * (Nat.factorial (c1 + c2) : ℚ))\n    let initial : ℚ :=\n      (x + 1) * intervalProduct (2 * (c1 : ℤ) - (c2 : ℤ) - 2)\n    let corrections : ℚ :=\n      Finset.sum (Finset.Ico (1 : ℕ) c2) fun j =>\n        let t : ℚ := j\n        let xOne : ℚ :=\n          -12 * x ^ 3 - 6 * x ^ 2 * (4 * t - 3) -\n            2 * x * (12 * t ^ 2 - 10 * t - 1) -\n            2 * (3 * t + 2) * (2 * t - 1) * (t - 1)\n        let numerator : ℚ :=\n          (-1 : ℚ) ^ (j + 1) * catalan * xOne * t *\n            (Nat.factorial (2 * c1 - c2 - 2) : ℚ) *\n            (Nat.factorial (c1 + j - 2) : ℚ) * (Nat.factorial (2 * j) : ℚ)\n        let denominator : ℚ :=\n          (2 : ℚ) ^ (2 * j + 2) * (Nat.factorial (j + 1) : ℚ) *\n            (Nat.factorial (2 * c1 - j - 2) : ℚ) *\n            (Nat.factorial j : ℚ) * (2 * t - 1)\n        numerator / denominator * intervalProduct ((c1 : ℤ) - 2 * (j : ℤ) - 1)\n    prefactor * (initial + corrections)\n  ∀ c1 c2 : ℕ, 1 ≤ c2 → c2 < c1 →\n    ∃ m : ℤ, hInfinity c1 c2 = (m : ℚ) / (2 : ℚ) ^ (2 * c1 + 2 * c2 - 2)\n",
+    "state": "preparing",
+    "target_digest": "2fbfd04cb62e9a6b7d641bcfc2563f4f5864b2e41d3582449ea97a649a4b80d0"
+  },
+  "target_id": "proposition"
+}

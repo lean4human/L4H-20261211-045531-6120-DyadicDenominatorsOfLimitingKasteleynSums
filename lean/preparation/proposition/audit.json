@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least admissible pair is first index two and second index one. The diagonal and reversed order are outside the stated domain.",
+      "clause": "ordered-positive-indices",
+      "conclusion": "Every pair satisfying these inequalities must obey the dyadic lattice condition recorded in the next clause.",
+      "definitions": "The parameters are the first and second arguments of the same limiting auxiliary sum, in the source order.",
+      "dependencies": "Positive integers correspond exactly to the guarded natural numbers, so the change of binder type preserves coverage.",
+      "hypotheses": "One is at most the second index, which must be strictly smaller than the first index.",
+      "nonvacuity": "The least pair witnesses that the inequalities have simultaneous solutions, and the domain is unbounded.",
+      "quantifiers": "Both statements quantify over every first and second index subject to the two ordered positivity constraints.",
+      "scope_and_credit": "The ordered range is the one chosen by Akyazi-Zavadski, Berestycki, and Chhita in Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The power of two is positive throughout the domain. Zero values qualify with numerator zero and negative values allow negative numerators.",
+      "clause": "dyadic-lattice-membership",
+      "conclusion": "The exponent in the denominator is twice the first index plus twice the second index minus two, and membership allows any signed integer numerator.",
+      "definitions": "Multiplication by a negative power of two in the source means division by the corresponding positive power in Lean.",
+      "dependencies": "The inequalities ensure that subtraction of two in the natural exponent is exact, and rational division expresses the lattice equality.",
+      "hypotheses": "The bound applies whenever the second index is at least one and the first index is strictly larger.",
+      "nonvacuity": "The cited value negative five eighths at the least pair has numerator negative ten at the required denominator of sixteen.",
+      "quantifiers": "The existential integer numerator appears inside the universal quantifier and may depend on both indices.",
+      "scope_and_credit": "Equation (6.2) gives this membership assertion. The authors' separate conjecture about probability denominators also imposes oddness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is at least two, so the natural exponents are exact. The sign and products retain zero and negative rational values.",
+      "clause": "evaluated-limit-and-outer-factor",
+      "conclusion": "The prefactor has the sign raised to first index minus one, the three linear factors and the stated power-of-two and factorial denominator. The initial product has the paper's two inclusive endpoints.",
+      "definitions": "The rational definition multiplies the signed prefactor by the entire sum of the initial term and all corrections in equation (5.28).",
+      "dependencies": "Equation (4.7) gives the finite sum and equation (5.28) proves its identification with the closed form used by the arithmetic target.",
+      "hypotheses": "The paper's evaluated expression applies for first index strictly larger than second index, with the second index positive.",
+      "nonvacuity": "At the least pair the initial product is empty and the correction sum vanishes, leaving the nonzero value printed in Section 6.2.",
+      "quantifiers": "The limit identification in the paper fixes the two admissible indices while the cylinder size tends to infinity.",
+      "scope_and_credit": "The authors prove the evaluated limit for fixed indices on printed page 38. Their conjecture on the next page adds the denominator bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum is empty for second index one. For nonempty sums the odd factor is positive, and a correction product can be empty or include zero.",
+      "clause": "correction-summand",
+      "conclusion": "The denominator has the exact power of two, the three factorial factors and the odd linear factor. The quotient is multiplied by the signed interval product with upper endpoint first index minus twice the correction index minus one.",
+      "definitions": "The term uses the sign with exponent one more than the correction index, the Catalan factor, the polynomial, the extra index factor and the three specified numerator factorials.",
+      "dependencies": "The Lean term uses the Catalan and polynomial definitions together with natural factorials coerced into the rational field.",
+      "hypotheses": "The correction index is positive and at least two below the first index. All factorial arguments in the definition are nonnegative.",
+      "nonvacuity": "Second index two and first index three give a single correction at index one, so the term is exercised in the admissible range.",
+      "quantifiers": "The correction index runs through every integer from one up to one less than the second index.",
+      "scope_and_credit": "The README names the summand for readability. Its factors come from the authors' equation (5.28).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor of the correction index minus one vanishes in the last term at index one. The other polynomial terms are still evaluated.",
+      "clause": "polynomial",
+      "conclusion": "The factors four times the correction index minus three, and twelve times its square minus ten times the index minus one, retain the indicated parentheses.",
+      "definitions": "All four signed terms of equation (5.3) agree, including the cubic and quadratic powers of the first index and the quadratic term in the correction index.",
+      "dependencies": "The rational coercions of both indices preserve the signed operations of the polynomial on integer arguments.",
+      "hypotheses": "The polynomial is evaluated only within the correction term, with both indices embedded in the rationals.",
+      "nonvacuity": "The pair with first index three and second index two uses the polynomial at correction index one.",
+      "quantifiers": "The polynomial is evaluated at the first outer index and each correction index in the sum.",
+      "scope_and_credit": "The polynomial is defined by the paper's authors in equation (5.3), and equation (5.28) uses it in the correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rational divisor is positive for every admissible pair. Specialization of the natural subtraction agrees with source integer arithmetic.",
+      "clause": "catalan-factor",
+      "conclusion": "The two natural arguments of the binomial coefficient are twice the Catalan index and the Catalan index itself.",
+      "definitions": "The Catalan number divides the central binomial coefficient by one more than its index. This denominator is the first outer index in Lean.",
+      "dependencies": "The encoding uses the natural binomial coefficient followed by a cast to the rational field and division by the first index.",
+      "hypotheses": "The index is nonnegative because the first outer index is at least two on the domain of the conjecture.",
+      "nonvacuity": "The first nonempty correction sum at indices three and two uses the Catalan number of index two.",
+      "quantifiers": "The parameter of the Catalan number is one less than the first outer index for every correction term.",
+      "scope_and_credit": "The Catalan convention is on printed page 5 and the index of its factor is given by equation (5.28).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least pair gives an inverted initial product interval and an empty correction range. An interval with equal endpoints retains its single factor.",
+      "clause": "inclusive-ranges-and-empty-operations",
+      "conclusion": "Finite multiplication assigns one to an empty product and finite addition assigns zero to an empty sum.",
+      "definitions": "Finset.Icc over integers includes both product endpoints. Finset.Ico from one to the second index includes exactly the source sum indices.",
+      "dependencies": "Rational zero and one are the additive and multiplicative identities used by the actual finite operations.",
+      "hypotheses": "The two endpoints are computed with signed subtraction, so a negative endpoint or a range crossing zero is retained.",
+      "nonvacuity": "The pair with first index three and second index two has a singleton correction range, and first index four and second index three gives a zero lower product endpoint.",
+      "quantifiers": "The product index runs over every integer between the two endpoints, and the sum index runs from one through one less than the second index.",
+      "scope_and_credit": "The range and empty-operation conventions follow printed pages 5 and 35 and the explicit bounds in equation (5.28).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a91c69cb4f7fccbe72cfad54a2fb3285c611040e6d934a2413e0d26d65b591f",
+  "repository": "lean4human/L4H-20261211-045531-6120-DyadicDenominatorsOfLimitingKasteleynSums",
+  "reviewer_operation": "site-review-5Xg0bF6T11UFovVSi4FiaVm1nnrp148MgSB7ltLobiY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement contains the source's entire quantified assertion in Conjecture 6.1, equation (6.2). Its hypotheses identify the same limiting value via equation (5.28), with the Catalan and empty-range conventions on printed page 5 and the polynomial in equation (5.3). The audit covers the ordered integer domain, lattice membership, the initial factor and sum, every correction factor, and the range conventions. Section 6.2 proves only the case with second index one in detail and reports a separate calculation for index two.",
+  "source_digest": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f",
+  "target_id": "proposition"
+}
