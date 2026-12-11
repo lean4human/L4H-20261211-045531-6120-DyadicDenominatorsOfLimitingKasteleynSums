@@ -24,6 +24,30 @@
           "value": "该猜想为 Kasteleyn 逆矩阵中的极限辅助和给出了明确的二幂分母界。原文推导出这个分母界将蕴含半平面嵌套拱事件概率的二进有理性。"
         }
       },
+      "review": {
+        "boundary_cases": "Second index one gives an empty sum. Products include both endpoints and are one when the upper endpoint is smaller than the lower endpoint. The strict comparison excludes the diagonal and the reversed order, which the surrounding paper discusses separately.",
+        "correspondence": {
+          "conclusion": "For each admissible pair the limiting value equals an integer divided by two raised to twice the first index plus twice the second index minus two. This is the lattice membership in equation (6.2).",
+          "correspondence": "The target uses the evaluated limit from equation (5.28), with the common factor multiplying both the initial product and the sum. The correction uses the exact polynomial, factorials, signed inner product and Catalan factor from the source.",
+          "definitions": "Equation (4.7) defines the finite sum used by Lemma 4.3. Equation (5.28) identifies its fixed-index limit with the rational expression encoded in Lean. Equation (5.3) defines the polynomial and printed page 5 supplies the Catalan and empty-range conventions.",
+          "hypotheses": "Both indices are positive and the second is strictly less than the first. The Lean natural-number binders and the two displayed inequalities give exactly the same range as the integer binders in the paper.",
+          "reviewer": "site-review-5Xg0bF6T11UFovVSi4FiaVm1nnrp148MgSB7ltLobiY",
+          "scope": "The formal obligation is the full positive-direction entrywise bound in Conjecture 6.1. The probability consequence is context. Reverse order and equality of indices are treated separately by the authors after equation (6.2).",
+          "source_statement": "The three authors pose Conjecture 6.1 on printed page 39 of arXiv:2611.26570v1. Equation (6.2) asserts membership in a specified power-of-two multiple of the integers for every ordered pair of positive indices."
+        },
+        "dependencies": "The paper proves the identification of the limit with the finite rational formula. The resulting Lean arithmetic proposition uses Mathlib definitions and the stated index bounds to keep factorial arguments nonnegative and division factors nonzero.",
+        "domains": "Positive integer pairs are represented by guarded naturals. Summation indices are natural numbers, product indices are signed integers, expressions are rational, and the lattice numerator is a signed integer.",
+        "evidence": {
+          "audit_sha256": "439bc2944dc32e8a7ac029149c556756fa1e087de8dda3f4536607ee30f4f182",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a91c69cb4f7fccbe72cfad54a2fb3285c611040e6d934a2413e0d26d65b591f"
+        },
+        "nonvacuity": "First index two and second index one is admissible. The paper gives its limiting value as negative five eighths. This case checks that the correct domain can be inhabited and permits a negative numerator.",
+        "preparer": "site-publication-0528bc95529c8ee16cb81c8000a00e39f1a6eb76",
+        "reviewer": "site-review-5Xg0bF6T11UFovVSi4FiaVm1nnrp148MgSB7ltLobiY",
+        "source_sha256": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f",
+        "target_digest": "2fbfd04cb62e9a6b7d641bcfc2563f4f5864b2e41d3582449ea97a649a4b80d0"
+      },
       "source": {
         "authors": [
           "Melda Akyazi-Zavadski",
@@ -36,7 +60,7 @@
         "revision": "0528bc95529c8ee16cb81c8000a00e39f1a6eb76",
         "sha256": "e9d948f6b98563bc1c1e076017d154391f2fab93da676abfd72ee7ffab88301f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2fbfd04cb62e9a6b7d641bcfc2563f4f5864b2e41d3582449ea97a649a4b80d0"
     }
   }
